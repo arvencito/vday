@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viernes 13 ️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(180deg,#1a0000,#330000,#4d0000);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* Fondo romántico */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    animation: float 7s linear infinite;
+    opacity:0.5;
+}
+
+@keyframes float{
+    0%{transform: translateY(100vh);}
+    100%{transform: translateY(-10vh);}
+}
+
+/* Calendario */
+.calendar{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:15px;
+    width:130px;
+    box-shadow:0 0 20px #ff4d6d;
+    font-weight:bold;
+}
+
+.date{
+    font-size:35px;
+    color:red;
+}
+
+/* Jason afuera */
+.jason{
+    position:absolute;
+    bottom:0;
+    left:100px;
+    font-size:80px;
+    animation: sway 3s infinite alternate;
+}
+
+@keyframes sway{
+    from{transform:rotate(-3deg);}
+    to{transform:rotate(3deg);}
+}
+
+/* Contenido */
+.container{
+    z-index:2;
+}
+
+h1{
+    font-size:2.5rem;
+    text-shadow:0 0 20px #ff4d6d;
+    animation: latido 1.2s infinite alternate;
+}
+
+@keyframes latido{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    gap:20px;
+    justify-content:center;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 0 25px #ff4d6d;
+}
+
+#yes:hover{
+    transform:scale(1.15);
+}
+
+#no{
+    background:#222;
+    color:white;
+}
+
+/* Mensaje final */
+.mensaje{
+    margin-top:40px;
+    font-size:22px;
+    color:#ffd6e0;
+    display:none;
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.teamo{
+    font-size:40px;
+    margin-top:0px;
+    color:#ff4d6d;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff4d6d;}
+    to{text-shadow:0 0 35px #ff0000;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="calendar">
+    FEBRERO
+    <div class="date">13</div>
+    Viernes ❤️
+</div>
+
+<div class="jason">🪚🌹🔪</div>
+
+<div class="container">
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yes">Sí 💘</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <div class="mensaje" id="mensaje">
+        💖 SABIA QUE DIRIAS QUE SI  737
+        JUNTOS EN CADA SAN VALENTIN, SEAMOS UNOS LOCOS
+        PERO LOCOS DE AMOR.  
+        <div class="teamo">❤️ TE AMO ❤️</div>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const mensaje = document.getElementById("mensaje");
+
+/* Botón NO ahora sí funcional y escapando */
+noBtn.addEventListener("mouseenter", () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+});
+
+/* Botón SI */
+yesBtn.addEventListener("click", () => {
+    mensaje.style.display = "block";
+    yesBtn.innerHTML = "Para Siempre 💍❤️";
+});
+
+/* Corazones animados */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
